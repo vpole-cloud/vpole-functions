@@ -76,6 +76,10 @@ The sample container can be built from the repository root:
 docker build -f samples/Pole.Functions.Sample/Dockerfile .
 ```
 
+It runs as the non-root `app` user, as vPole requires. CI publishes it from `main` as
+`ghcr.io/vpole-cloud/vpole-functions-sample:sha-<commit>` (and `edge`) to try a vPole installation
+without building an image.
+
 ## Releases
 
 CI builds, tests, and packs every pull request. Publishing is triggered manually with an explicit

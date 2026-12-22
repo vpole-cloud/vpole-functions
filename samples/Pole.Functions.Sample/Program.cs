@@ -32,10 +32,8 @@ functions
         "heartbeat",
         (timer, context, cancellationToken) =>
         {
-            Console.WriteLine(
-                "Heartbeat {OccurrenceId} scheduled for {ScheduledForUtc:O}",
-                timer.OccurrenceId,
-                timer.ScheduledForUtc);
+            // Console.WriteLine takes composite format strings ({0}), not logger message templates.
+            Console.WriteLine($"Heartbeat {timer.OccurrenceId} scheduled for {timer.ScheduledForUtc:O}");
             return ValueTask.CompletedTask;
         });
 

@@ -8,4 +8,6 @@ WORKDIR /app
 COPY --from=build /app .
 ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
+# vPole runs Function containers with runAsNonRoot and a read-only root filesystem.
+USER $APP_UID
 ENTRYPOINT ["dotnet", "Pole.Functions.Sample.dll"]
